@@ -103,3 +103,17 @@ def test_case_study_fifteen_separates_the_three_algorithms(tmp_path):
     assert (g.count, g.total_weight) == (7, 176)
     assert (it.count, it.total_weight) == (5, 276)
     assert (ex.count, ex.total_weight) == (6, 293)
+
+
+def test_iterated_dp_is_not_optimal_on_two_cores():
+    jobs = [
+        Job("j0", 11, 15, 6),
+        Job("j1", 20, 29, 10),
+        Job("j2", 13, 22, 10),
+        Job("j3", 1, 12, 7),
+    ]
+    heuristic = iterated_dp(jobs, 2)
+    exact = exhaustive_k(jobs, 2)
+    assert is_feasible(jobs, heuristic.chosen, heuristic.core_of, k=2)
+    assert exact.total_weight == 33
+    assert heuristic.total_weight == 27

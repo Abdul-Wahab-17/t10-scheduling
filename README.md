@@ -77,7 +77,7 @@ docker build -t t10-task src/task
 .venv/bin/python src/plots.py
 ```
 
-Algorithms for `--algorithm`: `greedy-k`, `dp-iter`, `exhaustive-k`. Bookings files: `data/case_study/fifteen.csv` (15 bookings) and `data/case_study/day_2x.csv` (a generated day at 2x contention, produced by `generate_day(seed, 2.0)` in `src/t10/generators.py`). `python src/gateway.py cleanup` removes any leftover containers. Each run writes `plan.csv`, `execution.csv`, `summary.json` and `validation.json` to `data/case_study/<run_id>/`.
+Algorithms for `--algorithm`: `greedy-k`, `dp-iter`, `exhaustive-k`. Bookings files: `data/case_study/fifteen.csv` (15 bookings) and `data/case_study/day_2x.csv` (a generated day at 2x contention, produced by `generate_day(SEED, 2.0)` with `SEED = 20261202` in `src/t10/generators.py`). `python src/gateway.py cleanup` removes any leftover containers. Each run writes `plan.csv`, `execution.csv`, `summary.json` and `validation.json` to `data/case_study/<run_id>/`.
 
 The validator checks: the plan is feasible, every accepted booking ran exactly once on its planned CPU set, no rejected booking ran, per-core process intervals never overlap, every process stopped by its deadline (20 ms tolerance), and the executed value equals the planned value. It exits non-zero on any failure and reports the start-delay distribution.
 
