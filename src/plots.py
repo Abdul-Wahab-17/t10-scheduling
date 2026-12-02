@@ -43,7 +43,7 @@ def timed_medians(rows, key_fields):
 def save(fig, path):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(path, dpi=200)
+    fig.savefig(path, dpi=200, bbox_inches="tight")
     plt.close(fig)
     print(f"wrote {path}")
 
@@ -281,11 +281,11 @@ def plot_case(case_dir, res):
             if int(r["core"]) == core:
                 a, b = (int(r["proc_start_ns"]) - t0) / unit_ns, (int(r["proc_stop_ns"]) - t0) / unit_ns
                 ax.barh(i - 0.18, b - a, left=a, height=0.3, color="#d62728", edgecolor="white")
-    ax.barh([], [], color="#d62728", label="executed (container process)")
+    ax.add_patch(plt.Rectangle((0, 0), 0, 0, color="#d62728", label="executed (container process)"))
     ax.set_yticks(range(len(cores)))
     ax.set_yticklabels([f"core {c + 1}" for c in cores])
     ax.set_xlabel("Time since replay start (booking minutes = seconds)")
-    ax.legend(loc="upper right")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2)
     ax.grid(True, axis="x", alpha=0.3)
     save(fig, res / f"figures/gantt_{case_dir.name}.png")
     delays = [(int(r["proc_start_ns"]) - int(r["planned_start_ns"])) / 1e6 for r in execution]

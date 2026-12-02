@@ -111,3 +111,7 @@ Algorithm notes (bounds are derived in the report):
 - The proposal named an i5-1135G7. The results were produced on the machine recorded in `data/environment.json`.
 - Large benchmark inputs are not shipped. They are regenerated from the recorded seed.
 - The task container uses wall-clock nanoseconds (`time.time_ns`) so host and containers share one clock.
+
+## Report and slides
+
+`report/report.typ` and `report/slides.typ` are Typst sources. They read their numbers from `results/` and `data/environment.json`. The PDFs are shipped. To rebuild them, install Typst and run `typst compile --root . report/report.typ` and `typst compile --root . report/slides.typ` from the repository root.
