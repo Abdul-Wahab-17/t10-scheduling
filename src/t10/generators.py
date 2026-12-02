@@ -111,3 +111,20 @@ def save_bookings(path, bookings):
 
 def sorted_by_finish(jobs):
     return sorted(jobs, key=lambda j: (j.finish, j.start, j.id))
+
+
+FIFTEEN_SEED = 1
+
+
+def generate_fifteen(seed=FIFTEEN_SEED):
+    rng = random.Random(f"fifteen:{seed}")
+    rows = []
+    for _ in range(15):
+        length = rng.randint(3, 25)
+        start = rng.randint(0, 60 - length)
+        rows.append((start, start + length, rng.choice((1, 1, 2, 3))))
+    rows.sort()
+    return [
+        (Job(f"K{i + 1:02d}", s, f, priority * (f - s)), priority)
+        for i, (s, f, priority) in enumerate(rows)
+    ]

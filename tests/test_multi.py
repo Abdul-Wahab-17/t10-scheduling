@@ -88,3 +88,18 @@ def test_best_fit_prefers_core_with_latest_finish():
     jobs = make((0, 2, 1), (0, 5, 1), (6, 8, 1))
     s = greedy_k(jobs, 2)
     assert s.core_of["j2"] == s.core_of["j1"]
+
+
+def test_case_study_fifteen_separates_the_three_algorithms(tmp_path):
+    from pathlib import Path
+
+    from t10.generators import generate_fifteen
+    from t10.model import load_jobs
+
+    jobs = [j for j, _ in generate_fifteen()]
+    shipped = load_jobs(Path(__file__).parent.parent / "data/case_study/fifteen.csv")
+    assert jobs == shipped
+    g, it, ex = greedy_k(jobs, 3), iterated_dp(jobs, 3), exhaustive_k(jobs, 3)
+    assert (g.count, g.total_weight) == (7, 176)
+    assert (it.count, it.total_weight) == (5, 276)
+    assert (ex.count, ex.total_weight) == (6, 293)
