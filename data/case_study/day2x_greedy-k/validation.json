@@ -1,0 +1,70 @@
+{
+  "run_id": "day2x_greedy-k",
+  "algorithm": "greedy-k",
+  "passed": true,
+  "checks": {
+    "plan_feasible": {
+      "passed": true,
+      "detail": "141 accepted on 3 cores"
+    },
+    "plan_covers_all_bookings": {
+      "passed": true,
+      "detail": "141 accepted + 124 rejected of 265"
+    },
+    "containers_match_plan": {
+      "passed": true,
+      "detail": "141 containers created, 141 accepted"
+    },
+    "one_execution_per_accepted": {
+      "passed": true,
+      "detail": "141 executions"
+    },
+    "cpuset_matches_plan": {
+      "passed": true,
+      "detail": "container HostConfig.CpusetCpus equals planned cpuset"
+    },
+    "all_exited_ok": {
+      "passed": true,
+      "detail": "141 of 141 exited 0 with work done"
+    },
+    "started_after_planned_start": {
+      "passed": true,
+      "detail": "min delay 623.444967 ms"
+    },
+    "stopped_by_deadline": {
+      "passed": true,
+      "detail": "max overrun 1.715493 ms, tolerance 20.0 ms"
+    },
+    "no_overlap_per_core": {
+      "passed": true,
+      "detail": "min gap 653.329895 ms"
+    },
+    "value_matches_plan": {
+      "passed": true,
+      "detail": "executed value 2859 vs planned 2859, count 141 vs 141"
+    }
+  },
+  "planned_value": 2859,
+  "planned_count": 141,
+  "executed_value": 2859,
+  "executed_count": 141,
+  "start_delay_ms": {
+    "min": 623.444967,
+    "median": 649.961286,
+    "p95": 706.115187,
+    "max": 853.049504
+  },
+  "deadline_overrun_ms": {
+    "min": 0.038099,
+    "median": 1.053458,
+    "p95": 1.622246,
+    "max": 1.715493
+  },
+  "same_core_gap_ms": {
+    "min": 653.329895,
+    "median": 5651.033357,
+    "p95": 46656.436934,
+    "max": 133645.99193
+  },
+  "tolerance_ms": 20.0
+}

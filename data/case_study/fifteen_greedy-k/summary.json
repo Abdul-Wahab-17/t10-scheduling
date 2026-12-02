@@ -1,0 +1,63 @@
+{
+  "run_id": "fifteen_greedy-k",
+  "algorithm": "greedy-k",
+  "cores": 3,
+  "cpusets": [
+    "1,5",
+    "2,6",
+    "3,7"
+  ],
+  "gateway_cpus": "0,4",
+  "bookings": 15,
+  "accepted": 7,
+  "rejected_ids": [
+    "K04",
+    "K06",
+    "K07",
+    "K08",
+    "K09",
+    "K11",
+    "K14",
+    "K15"
+  ],
+  "planned_count": 7,
+  "planned_value": 176,
+  "solve_ns": 83227,
+  "t0_ns": 1796213340205126311,
+  "lead_s": 6.0,
+  "time_unit_s": 1.0,
+  "image": "t10-task",
+  "image_id": "sha256:63721cf87ae9ba8b02df16f9139f989ee6303983b72d4847f58179cf1951100b",
+  "containers_created": [
+    "K01",
+    "K02",
+    "K03",
+    "K05",
+    "K10",
+    "K12",
+    "K13"
+  ],
+  "environment": {
+    "cpu_model": "Intel(R) Core(TM) i5-10210U CPU @ 1.60GHz",
+    "logical_cpus": 8,
+    "sibling_pairs": [
+      "0,4",
+      "1,5",
+      "2,6",
+      "3,7"
+    ],
+    "governor": "performance",
+    "turbo_disabled": true,
+    "ac_online": false,
+    "kernel": "7.2.11-arch1-1",
+    "python": "3.14.8",
+    "python_implementation": "CPython",
+    "packages": {
+      "pytest": "9.2.0",
+      "matplotlib": "3.11.2",
+      "docker": "7.2.0"
+    },
+    "docker": "29.9.2",
+    "git_commit": "7d3f3fb"
+  }
+}

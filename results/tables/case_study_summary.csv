@@ -1,0 +1,6 @@
+run,algorithm,bookings,accepted,planned_value,executed_value,validation,start_delay_median_ms,start_delay_p95_ms,start_delay_max_ms
+day2x_dp-iter,dp-iter,265,64,8032,8032,pass,651.045402,764.2043095,1027.615155
+day2x_greedy-k,greedy-k,265,141,2859,2859,pass,649.961286,706.115187,853.049504
+fifteen_dp-iter,dp-iter,15,5,276,276,pass,638.79531,670.9148171999999,676.51344
+fifteen_exhaustive-k,exhaustive-k,15,6,293,293,pass,659.2694065000001,863.5761982500001,879.22265
+fifteen_greedy-k,greedy-k,15,7,176,176,pass,649.667705,726.0566685,738.752487
