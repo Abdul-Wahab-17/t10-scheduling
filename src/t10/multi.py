@@ -7,6 +7,7 @@ EXHAUSTIVE_K_LIMIT = 20
 NEG_INF = float("-inf")
 
 
+# Free core idle longest; ties go to the lowest index.
 def _pick_core(last, start):
     free = [c for c in range(len(last)) if last[c] <= start]
     if not free:

@@ -19,7 +19,7 @@
   #v(0.4em)
   CS-251 Design and Analysis of Algorithms, topic T10 \
   #v(0.6em)
-  Group X: Abdul Wahab, Abubakar Amjad, Ahmad Hassan
+  Group wahab_ahmad_abubakar: Abdul Wahab, Abubakar Amjad, Ahmad Hassan
 ]
 #pagebreak()
 

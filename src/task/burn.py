@@ -9,6 +9,7 @@ def spin(deadline_ns, queue):
     start = time.time_ns()
     ops = 0
     x = 1.0
+    # Burn until the booked finish; a late start shortens the run, never moves the finish.
     while time.time_ns() < deadline_ns:
         for _ in range(5000):
             x = (x * 1.000001 + 1.0) % 1000.0

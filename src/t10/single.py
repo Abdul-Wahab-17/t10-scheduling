@@ -26,6 +26,7 @@ def greedy(jobs):
 def dp_solve_sorted(ordered):
     n = len(ordered)
     finishes = [j.finish for j in ordered]
+    # p[j]: how many earlier jobs finish by the time job j starts.
     p = [bisect_right(finishes, ordered[j].start, 0, j) for j in range(n)]
     opt = [0] * (n + 1)
     for j in range(n):

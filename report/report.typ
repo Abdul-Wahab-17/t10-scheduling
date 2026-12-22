@@ -23,7 +23,7 @@
 #align(center)[
   #text(size: 15pt, weight: "bold")[CS-251 Design and Analysis of Algorithms, Fall 2026] \
   #text(size: 12pt)[Topic T10: Activity/Task Scheduling, with a Docker case study] \
-  Group X: Abdul Wahab (464018), Abubakar Amjad (455037), Ahmad Hassan (457627)
+  Group wahab_ahmad_abubakar: Abdul Wahab (464018), Abubakar Amjad (455037), Ahmad Hassan (457627)
 ]
 
 = Problem model
@@ -137,31 +137,31 @@ These are upper bounds on the algorithms. The measured curves below do not prove
 
 == E1 Runtime of greedy and DP
 
-#fig("e1_runtime.png", [E1. Median runtime against input size for four input families, log-log axes.], w: 92%)
+#fig("e1_runtime.png", [E1. Median runtime against input size for four input families, log-log axes. Parallel straight lines confirm the shared $O(n log n)$ class; DP costs about 1.4–1.7× greedy at large sizes.], w: 92%)
 
 For random input at $n = 10^6$ greedy takes #num(pick(e1, family: "random", n: "1000000", algorithm: "greedy").median_ms, d: 0) ms and DP takes #num(pick(e1, family: "random", n: "1000000", algorithm: "dp").median_ms, d: 0) ms. DP is slower than greedy at every measured point except one (overlapping input, $n = 2000$, a noisy point), as the extra binary searches and two tables suggest. Time per $n log_2 n$ is not flat. It was #num(pick(e1, family: "random", n: "10000", algorithm: "dp").ns_per_n_log2_n, d: 0) ns at $n = 10^4$ and #num(pick(e1, family: "random", n: "1000000", algorithm: "dp").ns_per_n_log2_n, d: 0) ns at $n = 10^6$ for DP. We read this as growing memory cost, not as evidence against $O(n log n)$, and we do not claim a fitted exponent. The extra panel in `e1_normalized.png` shows the same data.
 
 == E2 Exhaustive limit and crossover
 
-#fig("e2_exhaustive.png", [E2. Exhaustive search against DP for $n = 1..25$, semilog axes.], w: 92%)
+#fig("e2_exhaustive.png", [E2. Exhaustive search against DP for $n = 1..25$, semilog axes. Exhaustive doubles with every added job (164 s at $n = 25$); DP stays flat and is faster from $n = 1$.], w: 92%)
 
 At $n = 25$ on all-disjoint input (the adverse case, since every subset is feasible) exhaustive search takes #num(float(pick(e2, family: "disjoint", n: "25", algorithm: "exhaustive").median_ms) / 1000, d: 0) s per call. On random input it takes #num(float(pick(e2, family: "random", n: "25", algorithm: "exhaustive").median_ms) / 1000, d: 0) s. DP takes #num(pick(e2, family: "disjoint", n: "25", algorithm: "dp").median_ms, d: 2) ms. We found no crossover. DP is not slower than exhaustive search at any measured $n$. At $n = 1$ and $2$ the two are within timer noise. The exhaustive time rises by a factor near 2 per added job, as the $2^n$ term predicts, and this is the reason for the cap at $n = 25$.
 
 == E3 Value gap between greedy and DP
 
-#fig("e3_value_gap.png", [E3. Value gap $("DP" - "greedy")/"DP"$, median and interquartile range over 10 seeds.], w: 70%)
+#fig("e3_value_gap.png", [E3. Value gap $("DP" - "greedy")/"DP"$, median and interquartile range over 10 seeds. The gap is constant in $n$: exactly 0 for equal weights, about 18% random, 33% length, and exactly 0.5 on the constructed case.], w: 70%)
 
 The gap at $n = 10^5$ is #pct(pick(e3, scheme: "equal", n: "100000").median_gap) for equal weights, #pct(pick(e3, scheme: "random", n: "100000").median_gap) for random weights, #pct(pick(e3, scheme: "length", n: "100000").median_gap) for weight proportional to length and #pct(pick(e3, scheme: "heavy_over_light", n: "100000").median_gap) for the heavy-over-light case. The last one is built to fail: $n-1$ unit jobs of weight 1 lie under one long job of weight $2(n-1)$, so greedy collects half the optimum at every $n$. With equal weights greedy is optimal, as proved above. The gap does not shrink with $n$ for the other schemes.
 
 == E4 Share of time spent sorting
 
-#fig("e4_sorting.png", [E4. Sort share of total time, sorted against shuffled input.], w: 80%)
+#fig("e4_sorting.png", [E4. Sort share of total time, sorted against shuffled input. Sorting is 85% of greedy's time on shuffled input at $n = 10^6$; pre-sorting removes most of it.], w: 80%)
 
 At $n = 10^6$ the sort is #pct(pick(e4, ordering: "shuffled", algorithm: "greedy", n: "1000000").sort_share) of greedy time and #pct(pick(e4, ordering: "shuffled", algorithm: "dp", n: "1000000").sort_share) of DP time on shuffled input. On input that is already sorted by finish time it is still #pct(pick(e4, ordering: "sorted", algorithm: "greedy", n: "1000000").sort_share) and #pct(pick(e4, ordering: "sorted", algorithm: "dp", n: "1000000").sort_share). Our code sorts with a tuple key, and the key cost remains even when Timsort finds the data in order (inferred, not separately measured).
 
 == E5 Memory
 
-#fig("e5_memory.png", [E5. Peak traced memory against input size.], w: 80%)
+#fig("e5_memory.png", [E5. Peak traced memory against input size. Linear growth at 96 bytes per job for both algorithms, which is $O(n)$ space.], w: 80%)
 
 At $n = 10^6$ both algorithms peak at about #num(pick(e5, algorithm: "dp", n: "1000000").bytes_per_job, d: 0) bytes per job. The peak is dominated by the job list and the sorted copy. Greedy and DP match, so the extra DP tables do not show at this resolution.
 
@@ -191,13 +191,13 @@ At $n = 10^6$ both algorithms peak at about #num(pick(e5, algorithm: "dp", n: "1
   caption: [Case-study replays, validated. Planned and executed value agree in every run.],
 )
 
-#fig("gantt_fifteen_dp-iter.png", [Planned (blue) against executed (red) bookings per core for the 15-booking set under `dp-iter`.], w: 82%)
+#fig("gantt_fifteen_dp-iter.png", [Planned (blue) against executed (red) bookings per core for the 15-booking set under `dp-iter`. Executed bookings sit inside their planned windows.], w: 82%)
 
 *Interpretation.* The algorithms optimise different goals. On the 15-booking set `greedy-k` accepts #pick(cs, run: "fifteen_greedy-k").accepted bookings for a value of #pick(cs, run: "fifteen_greedy-k").executed_value, `exhaustive-k` accepts #pick(cs, run: "fifteen_exhaustive-k").accepted for #pick(cs, run: "fifteen_exhaustive-k").executed_value, and `dp-iter` accepts #pick(cs, run: "fifteen_dp-iter").accepted for #pick(cs, run: "fifteen_dp-iter").executed_value. On the full day, `greedy-k` accepts #pick(cs, run: "day2x_greedy-k").accepted bookings worth #pick(cs, run: "day2x_greedy-k").executed_value, while `dp-iter` accepts #pick(cs, run: "day2x_dp-iter").accepted worth #pick(cs, run: "day2x_dp-iter").executed_value. Greedy serves more users. DP serves the more valuable ones, and many short low-priority bookings are turned away. An operator must decide which of the two goals counts.
 
 Each container starts about #num(pick(cs, run: "day2x_dp-iter").start_delay_median_ms, d: 0) ms after its booked start. This is the Docker create-and-start cost. It makes each job run slightly shorter than its booking. It never moves the finish, so touching bookings do not overlap.
 
-#fig("sweep_count_value.png", [Offline sweep from 1$times$ to 3$times$ contention, 10 seeds per point, no Docker.], w: 92%)
+#fig("sweep_count_value.png", [Offline sweep from 1$times$ to 3$times$ contention, 10 seeds per point, no Docker. DP earns about 2.5–2.8× greedy's value at every level while accepting fewer bookings.], w: 92%)
 
 The offline sweep shows the same split at every contention level. At $3 times$ contention `dp-iter` reaches a median value of #num(pick(sweep, contention: "3.0", algorithm: "dp-iter").median_value, d: 0) against #num(pick(sweep, contention: "3.0", algorithm: "greedy-k").median_value, d: 0) for `greedy-k`, while accepting #num(pick(sweep, contention: "3.0", algorithm: "dp-iter").median_accepted, d: 0) bookings against #num(pick(sweep, contention: "3.0", algorithm: "greedy-k").median_accepted, d: 0).
 

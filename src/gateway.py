@@ -27,6 +27,7 @@ EXEC_FIELDS = [
 ]
 
 
+# Core 0's pair stays with the gateway; workers get the remaining hyperthread pairs.
 def worker_cpusets(cores):
     pairs = env.collect()["sibling_pairs"]
     if cores > len(pairs) - 1:

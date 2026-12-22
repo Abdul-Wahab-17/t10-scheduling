@@ -53,14 +53,14 @@ def test_package_layout_and_report_guard(tmp_path):
     root = tmp_path / "proj"
     for d in ("src", "tests", "data", "results", "report", "src/__pycache__", ".venv"):
         (root / d).mkdir(parents=True)
-    for f in ("README.md", "requirements.txt", "pytest.ini", "src/a.py", "src/__pycache__/a.pyc", ".venv/x.py", "tests/t.py"):
+    for f in ("README.md", "requirements.txt", "pytest.ini", "DAA-T10-Presentation.pdf", "src/a.py", "src/__pycache__/a.pyc", ".venv/x.py", "tests/t.py"):
         (root / f).write_text("x")
     with pytest.raises(SystemExit):
         package.build("07", root=root, out_dir=tmp_path / "out")
     target, has_report = package.build("07", allow_missing_report=True, root=root, out_dir=tmp_path / "out")
-    assert target.name == "CS251_Project_Group07_T10.zip" and not has_report
+    assert target.name == "CS251_Project_07_T10.zip" and not has_report
     names = set(zipfile.ZipFile(target).namelist())
-    assert names == {"README.md", "requirements.txt", "pytest.ini", "src/a.py", "tests/t.py"}
+    assert names == {"README.md", "requirements.txt", "pytest.ini", "DAA-T10-Presentation.pdf", "src/a.py", "tests/t.py"}
     (root / "report/report.pdf").write_text("pdf")
     _, has_report = package.build("07", root=root, out_dir=tmp_path / "out")
     assert has_report

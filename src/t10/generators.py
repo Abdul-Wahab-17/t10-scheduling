@@ -54,6 +54,7 @@ def with_weights(jobs, scheme, seed=SEED):
     raise ValueError(f"unknown weight scheme {scheme!r}")
 
 
+# One long job of weight 2(n-1) over n-1 unit jobs: greedy takes the unit jobs and collects half.
 def heavy_over_light(n, seed=SEED):
     if n < 2:
         raise ValueError("heavy_over_light needs n >= 2")

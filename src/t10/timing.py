@@ -7,6 +7,7 @@ import tracemalloc
 def measure(fn, arg, reps=7, warmup=1):
     samples = []
     for rep in range(warmup + reps):
+        # Collect, then disable GC so it cannot run inside the timed region.
         gc.collect()
         gc.disable()
         try:

@@ -81,6 +81,15 @@ Algorithms for `--algorithm`: `greedy-k`, `dp-iter`, `exhaustive-k`. Bookings fi
 
 The validator checks: the plan is feasible, every accepted booking ran exactly once on its planned CPU set, no rejected booking ran, per-core process intervals never overlap, every process stopped by its deadline (20 ms tolerance), and the executed value equals the planned value. It exits non-zero on any failure and reports the start-delay distribution.
 
+## What the results show
+
+- Greedy and DP both scale as `O(n log n)`. DP costs about 1.4–1.7× greedy at large sizes (noisy at small sizes, where fixed costs dominate).
+- Exhaustive search doubles per added job (164 s at n = 25), which is why it is capped. DP is faster from n = 1; there is no crossover.
+- Greedy's value gap depends on the weights, not on n: 0% with equal weights, about 18% random, about 33% when weight grows with length, exactly 50% on the constructed heavy-over-light case. It is not a worst-case bound: adversarial weights can cost greedy almost everything.
+- Sorting is 85% of greedy's time at n = 10⁶, and peak memory is linear at 96 bytes per job.
+- On three cores, iterated DP is a heuristic, not an exact method: it missed the optimum in about 11% of 400 small instances (worst 14%), while k-core greedy matched the count optimum in all 400.
+- In the case study, greedy serves more bookings (141 vs 64 on the day) while DP earns more value (8,032 vs 2,859). The split holds at every contention level from 1× to 3×.
+
 ## Code map
 
 ```
@@ -100,11 +109,21 @@ src/task/               Dockerfile and CPU-burn process for the task container
 src/package.py          builds CS251_Project_<group>_T10.zip (pass --group wahab_ahmad_abubakar)
 ```
 
-Algorithm notes (bounds are derived in the report):
+Algorithm notes and complexity bounds:
+
+| Algorithm | Time | Space | Why, in this implementation |
+|---|---|---|---|
+| `greedy` | `O(n log n)` | `O(n)` | Timsort on `(finish, start, id)`, then one linear scan |
+| `dp` | `O(n log n)` | `O(n)` | one `bisect_right` per job for `p(j)`, one fill pass, one traceback |
+| `exhaustive` | `O(n · 2ⁿ)` | `O(n)` | every mask checked in one pass; refuses `n > 25` |
+| `greedy_k` | `O(n log n + n k)` | `O(n + k)` | one sort, then a scan over `k` core end times per job |
+| `iterated_dp` | `O(k n log n)` | `O(n)` | DP once per core on the remaining jobs |
+| `exhaustive_k` | `O(n log n · 2ⁿ)` | `O(n)` | heap feasibility check per mask; refuses `n > 20` |
 
 - Sorting uses `sorted` with key `(finish, start, id)`. Greedy scans once. DP finds `p(j)` with `bisect_right` over the sorted finish list and traces back through the `OPT` list.
 - Exhaustive search loops over every bitmask of the finish-sorted jobs and checks each subset in one pass.
 - `greedy_k` assigns each job, in finish order, to the free core with the latest finish time. `iterated_dp` runs the DP once per core on the jobs left over. `exhaustive_k` enumerates every subset, accepts it when its overlap depth is at most k (checked with a heap of finish times) and then splits it into cores.
+- The measurements support these bounds but do not prove them: E1 gives parallel straight lines on log-log axes, E4 shows sorting dominates, E5 gives 96 bytes per job, and E2 shows the `2ⁿ` doubling.
 
 ## Notes
 
