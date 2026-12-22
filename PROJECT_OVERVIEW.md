@@ -246,4 +246,4 @@ Start-delay distributions (Docker start cost, all runs):
 3. **Greedy's gap is constant in n for every scheme tested**: 0% (equal weights, matching the proof), ~18% (random), ~33% (length-proportional), exactly 50% on the constructed worst case — none shrink or grow with `n`. This is not a worst-case bound: on adversarial weights greedy's gap is unbounded (a 1-unit job beside a 1,000-unit job makes it lose 99.9%).
 4. **The case study validates end-to-end**: five replays, executed value == planned value in all, with the greedy-vs-DP trade-off reproduced operationally and shown to persist at every contention level from 1× to 3×.
 
-**Evidence files:** raw timings `results/raw/*.csv`, tables `results/tables/*.csv`, figures `results/figures/*.png`, environment `data/environment.json`, case-study validation `data/case_study/*/validation.json`.
+**Evidence files:** raw timings `data/raw/*.csv` (7 files: E1–E5, multicore gap, contention sweep), tables `results/tables/*.csv`, figures `results/figures/*.png`, environment `data/environment.json`, case-study inputs and validated outputs `data/case_study/` (bookings, plan, execution, summary and validation per run).
