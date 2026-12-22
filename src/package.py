@@ -4,7 +4,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-TOP_FILES = ("README.md", "requirements.txt", "pytest.ini")
+TOP_FILES = ("README.md", "requirements.txt", "pytest.ini", "DAA-T10-Presentation.pdf")
 TOP_DIRS = ("src", "tests", "data", "results", "report")
 SKIP_PARTS = {"__pycache__", ".pytest_cache", ".venv", "scratch", ".git", "dist"}
 
@@ -26,7 +26,7 @@ def build(group, allow_missing_report=False, root=ROOT, out_dir=None):
         raise SystemExit("report/ has no PDF, pass --allow-missing-report to package without it")
     out_dir = Path(out_dir) if out_dir else root / "dist"
     out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / f"CS251_Project_Group{group}_T10.zip"
+    target = out_dir / f"CS251_Project_{group}_T10.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
         for f in collect(root):
             z.write(f, f.relative_to(root))

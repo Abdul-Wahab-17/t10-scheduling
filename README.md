@@ -97,7 +97,7 @@ src/plots.py            tables and figures from raw files and case-study runs
 src/gateway.py          solves a bookings file, starts one container per accepted booking at its start time
 src/validate.py         checks a finished replay
 src/task/               Dockerfile and CPU-burn process for the task container
-src/package.py          builds CS251_Project_GroupXX_T10.zip
+src/package.py          builds CS251_Project_<group>_T10.zip (pass --group wahab_ahmad_abubakar)
 ```
 
 Algorithm notes (bounds are derived in the report):
