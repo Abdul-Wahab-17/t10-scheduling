@@ -13,10 +13,11 @@ Everything below is taken from `results/tables/*.csv` and `results/figures/*.png
 | **Unweighted greedy (EFT)** | Sort by earliest finish; take a job if it starts after the last taken finish | Exchange argument: any optimal solution can swap its first job for the earliest-finish job without losing feasibility; induct on the rest | `O(n log n)` time (Timsort on tuple key + one linear pass), `O(n)` space |
 | **Weighted DP** | `dp[j] = max(dp[j-1], w_j + dp[p(j)])`, `p(j)` via `bisect_right` on finish times; traceback recovers the set | Induction on `j`: `dp[j]` is the best value using only jobs `1..j` | `O(n log n)` time (one binary search per job), `O(n)` space (two length-`n+1` lists) |
 | **Exhaustive bitmask** | Enumerate all `2^n` subsets, keep the best feasible one | Correct by construction; it is the reference oracle for the other two | `O(n · 2ⁿ)` time, `O(n)` extra space; hard-capped at `n = 25` (refuses beyond) |
-| `greedy_k` (case study, k cores) | Run EFT greedy per core, assign each accepted job to a core | k independent instances of the proved greedy (k-core count optimality is *measured*, 400/400 instances, not proved) | `O(n log n + nk)` |
-| `iterated_dp` (case study, k cores) | Iterated weighted DP over the cores | Iteration of the proved DP | `O(kn log n)` |
+| `greedy_k` (case study, k cores) | Sort by finish once; assign each job to a free core (the one free longest) | k-core count optimality is *measured*, not proved: optimal in 400/400 instances per k | `O(n log n + nk)` |
+| `iterated_dp` (case study, k cores) | Run single-core DP on the remaining jobs, give its choice to core 1, repeat for k cores | Not guaranteed optimal — iteration does not inherit DP's optimality; measured optimal in 359/400 (k=2) and 353/400 (k=3) | `O(kn log n)` |
+| `exhaustive_k` (case study, k cores) | Try all `2^n` subsets; check k-core feasibility with a min-heap of finishes; assign chosen jobs to cores | Correct by construction (exact k-core optimum); capped at `n = 20` | `O(n log n · 2ⁿ)` time, `O(n)` space |
 
-All are standalone functions callable without Docker (`t10/single.py`); the case-study variants are the only ones that touch containers.
+All are pure standalone functions callable without Docker: single-core in `t10/single.py`, k-core in `t10/multi.py`; Docker is touched only by `src/gateway.py`.
 
 ---
 
@@ -84,7 +85,7 @@ Median time in ms, greedy / DP:
 
 ![E1 runtime](results/figures/e1_runtime.png)
 
-*E1. Median runtime against input size, four families, log-log axes. DP stays within ~2× of greedy at every size; parallel straight lines confirm the shared `O(n log n)` class.*
+*E1. Median runtime against input size, four families, log-log axes. Parallel straight lines confirm the shared `O(n log n)` class; DP's premium is ~1.4–1.7× at large sizes (noisy at small sizes).*
 
 ![E1 normalized](results/figures/e1_normalized.png)
 
@@ -103,7 +104,7 @@ Median time in ms at key sizes (full 100-row table in `results/tables/e2_medians
 | 20 | 0.067 | 4,014.3 | 0.065 | 1,092.6 |
 | 25 | 0.075 | 164,519.5 | 0.076 | 37,445.9 |
 
-**Main observation:** exhaustive doubles with every added job (straight line on semilog, the `2ⁿ` term) — 164 s at `n = 25`, which *is* the justification for the cap. DP is flat at ~0.05–0.08 ms across the whole range. No crossover exists: DP is faster from `n = 1` (reported honestly as a dashed line rather than a manufactured intersection).
+**Main observation:** exhaustive doubles with every added job (straight line on semilog, the `2ⁿ` term) — 164 s at `n = 25`, which *is* the justification for the cap. DP is flat at ~0.03–0.08 ms across the whole range. No crossover exists: DP is faster from `n = 1` (reported honestly as a dashed line rather than a manufactured intersection).
 
 ![E2 exhaustive](results/figures/e2_exhaustive.png)
 
@@ -148,7 +149,7 @@ Median time in ms at key sizes (full 100-row table in `results/tables/e2_medians
 | 100,000 | 9.6 MB | 9.6 MB | 96 / 96 |
 | 1,000,000 | 96.0 MB | 96.0 MB | **96 / 96** |
 
-**Main observation:** peak memory is exactly linear — **96 bytes per job, flat**, for both algorithms from `n = 10⁴` to `10⁶`. The DP tables do not show at this resolution because the job list and its sorted copy dominate. Confirms `O(n)` space.
+**Main observation:** peak memory is exactly linear — **96 bytes per job, flat**, for both algorithms at `n ≥ 10⁵` (DP is 107 bytes/job at `n = 10⁴`). The DP tables do not show at this resolution because the job list and its sorted copy dominate. Confirms `O(n)` space.
 
 ![E5 memory](results/figures/e5_memory.png)
 
@@ -175,7 +176,7 @@ Median time in ms at key sizes (full 100-row table in `results/tables/e2_medians
 | 2.50× | 56 / 9,054 | 152 / 3,293 |
 | 3.00× | 56 / 9,385 | 164 / 3,520 |
 
-**Main observation:** the split holds at *every* contention level — DP delivers ~2.6× the value while accepting about a third of the bookings, and neither trend reverses as load triples.
+**Main observation:** the split holds at *every* contention level — DP delivers ~2.5–2.8× the value while accepting fewer bookings (58% as many as greedy at 1×, 34% at 3×), and neither trend reverses as load triples.
 
 ![Sweep](results/figures/sweep_count_value.png)
 
@@ -192,6 +193,8 @@ Median time in ms at key sizes (full 100-row table in `results/tables/e2_medians
 **Assumptions/constraints.** Identical cores; core 0 reserved; a late-starting booking is shortened and never overruns its finish; no preemption.
 
 **Inputs.** `fifteen.csv` (15 bookings in one hour, all three algorithms) and `day_2x.csv` (265 bookings at 2× contention, `greedy-k` and `dp-iter`).
+
+**Generation.** `fifteen.csv` (seed 1): 15 bookings in a 60-minute horizon, length uniform 3–25 min, start uniform in `[0, 60 − length]`, priority drawn from `(1, 1, 2, 3)`. `day_2x.csv` (`generate_day(seed=20261202, contention=2.0)`): a three-part mixture — 80% of bookings 5–30 min (priority mostly 1), 15% 30–90 min (priority 2–3), 5% 120–360 min (priority 3); 75% of starts drawn from `gauss(660, 180)` minutes (a late-morning peak), 25% uniform over the 1,440-minute day, clamped inside the day. Bookings are appended until total booked minutes reach `contention × cores × 1440` — 2× means demand is twice capacity (8,640 booked minutes on 4,320 available), yielding 265 bookings. Weight = priority × length in both files.
 
 **Validation** (`src/validate.py`): every accepted booking ran exactly once on its planned CPU set; no overlap on a core; every process stopped by its deadline (20 ms tolerance); **executed value == planned value**. All five replays pass.
 
