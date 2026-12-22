@@ -133,4 +133,4 @@ Algorithm notes and complexity bounds:
 
 ## Report and slides
 
-`report/report.typ` and `report/slides.typ` are Typst sources. They read their numbers from `results/` and `data/environment.json`. The PDFs are shipped. To rebuild them, install Typst and run `typst compile --root . report/report.typ` and `typst compile --root . report/slides.typ` from the repository root.
+The final report is `report/report.pdf` (6 pages) and the slide deck is `report/slides.pdf`. The presentation is `DAA-T10-Presentation.pdf` at the repository root. The PDFs are the source of truth; the Typst sources were not shipped.
